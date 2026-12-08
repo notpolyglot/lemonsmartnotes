@@ -58,3 +58,4 @@ LemonSmartNotes is part of a little collection of minimal, slightly goofy macOS 
 | [🍋 LemonFile](https://github.com/notpolyglot/lemonfile) | A minimal file explorer for macOS |
 | **🍋 LemonSmartNotes** | Menu-bar notes with next-morning reminders |
 | [🍋 LemonShift](https://github.com/notpolyglot/lemonshift) | Blue light filter |
+| [🍋 LemonMusic](https://github.com/notpolyglot/lemonmusic) | Light, fast music player for a folder of music |
