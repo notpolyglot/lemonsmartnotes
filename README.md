@@ -43,6 +43,10 @@ Or `scripts/build-app.sh --dmg` to make an installer disk image, or `--run` to b
 
 See [`docs/`](docs/README.md): [how it works](docs/architecture.md), [building](docs/building.md) and [releasing](docs/releasing.md).
 
+## License
+
+[MIT](LICENSE): free to use, change and share, including in your own projects.
+
 ---
 
 ## 🍋 Lemon Mac App Collection
