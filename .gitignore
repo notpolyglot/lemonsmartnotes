@@ -1,0 +1,18 @@
+# Build output
+/target/
+/build/
+
+# macOS / editor junk
+.DS_Store
+._*
+*.swp
+*~
+.vscode/
+.idea/
+.zed/
+
+# Local tooling / secrets
+.claude/
+.env
+.env.*
+*.log

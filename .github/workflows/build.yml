@@ -1,0 +1,76 @@
+# Builds LemonSmartNotes.app on GitHub's macOS runners and publishes releases
+# automatically.
+#
+# - Every push to main builds the app (checks that it compiles and is clean).
+# - If the version in packaging/Info.plist (CFBundleShortVersionString) has no
+#   release yet, it publishes one: tag v<version>, with LemonSmartNotes.dmg.
+#   → To ship a new release: scripts/bump-version.sh patch, commit, push.
+# - Run manually (Actions → Build → Run workflow) for a test build: the DMG is
+#   kept as a workflow artifact and nothing is published.
+#
+# Builds contain no personal metadata: they're made on a clean runner, source
+# paths are remapped away from the home folder, symbols are stripped, extended
+# attributes are removed and the signature is ad hoc (no identity/team).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Read version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(plutil -extract CFBundleShortVersionString raw packaging/Info.plist)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists; build only."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No release for v$VERSION yet; will publish."
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build LemonSmartNotes.dmg
+        run: scripts/build-app.sh --dmg
+
+      - name: Check for leaked paths
+        run: |
+          if strings -a build/LemonSmartNotes.app/Contents/MacOS/LemonSmartNotes | grep -E '/Users/' ; then
+            echo "::error::Binary contains absolute user paths"; exit 1
+          fi
+
+      - name: Upload artifact (manual runs)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LemonSmartNotes
+          path: build/LemonSmartNotes.dmg
+
+      - name: Publish release
+        if: github.event_name == 'push' && steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" build/LemonSmartNotes.dmg \
+            --target "$GITHUB_SHA" \
+            --title "LemonSmartNotes $VERSION" \
+            --generate-notes
