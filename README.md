@@ -49,8 +49,8 @@ See [`docs/`](docs/README.md): [how it works](docs/architecture.md), [building](
 
 LemonSmartNotes is part of a little collection of minimal, slightly goofy macOS apps.
 
-| App | What it is | |
-|---|---|---|
-| [🍋 LemonFile](https://github.com/notpolyglot/lemonfile) | A minimal file explorer for macOS | |
-| **🍋 LemonSmartNotes** | Menu-bar notes with next-morning reminders | **you are here** |
-| [🍋 LemonShift](https://github.com/notpolyglot/lemonshift) | Blue light filter | |
+| App | What it is |
+|---|---|
+| [🍋 LemonFile](https://github.com/notpolyglot/lemonfile) | A minimal file explorer for macOS |
+| **🍋 LemonSmartNotes** | Menu-bar notes with next-morning reminders |
+| [🍋 LemonShift](https://github.com/notpolyglot/lemonshift) | Blue light filter |
